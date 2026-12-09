@@ -9,5 +9,37 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-000250-6C7E-cameron-et-al-cartesian-zero-forcing-vizing-lower-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of finite simple undirected graphs $G$ and $H$, each containing an edge, the conjecture asserts\n$$\nZ(G\\mathbin{\\square}H)\\ge Z(G)Z(H)+1.\n$$\nThe zero forcing number $Z(G)$ is the minimum number of initially filled vertices needed to fill the entire graph by repeatedly letting a filled vertex fill its unique unfilled neighbor. The Cartesian product $G\\mathbin{\\square}H$ has vertex set $V(G)\\times V(H)$. Two vertices are adjacent when they agree in one coordinate and are adjacent in the corresponding graph in the other coordinate.",
+          "title": "The Vizing-like lower bound for zero forcing in Cartesian graph products",
+          "value": "A positive answer would give a sharp lower bound on the zero forcing number of a Cartesian product using the ordinary zero forcing numbers of its two factors."
+        },
+        "zh": {
+          "statement": "设 $G$ 和 $H$ 是各至少含一条边的有限无向简单图。证明或否证\n$$\nZ(G\\mathbin{\\square}H)\\ge Z(G)Z(H)+1.\n$$\n零迫数 $Z(G)$ 是最终能填满全图所需的最少初始已填顶点数。每一步允许一个已填顶点填充它唯一未填的邻点。笛卡尔积 $G\\mathbin{\\square}H$ 的顶点集为 $V(G)\\times V(H)$。两个顶点相邻当且仅当它们在一个坐标上相同，在另一个坐标上对应因子图的一条边。",
+          "title": "笛卡尔积图零迫数的 Vizing 型下界猜想",
+          "value": "若猜想成立，仅凭两个因子图的普通零迫数，就能给出笛卡尔积图零迫数的一个可取等下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas R. Cameron",
+          "Leslie Hogben",
+          "Franklin H. J. Kenter",
+          "Seyed Ahmad Mojallal",
+          "Houston Schuerger"
+        ],
+        "locator": "arXiv:2310.17904v3, §1, Conjecture 1.2, printed and PDF p. 2. §6.3, p. 23, explicitly records the general question as open.",
+        "path": "README.md",
+        "prior_credit": "Cameron et al. credit the original question to Hogben, Lin and Shader (AMS, 2022). The book’s Theorem 9.22 and Corollary 9.23 give the maximum-nullity bound and its zero forcing consequence when both factors have maximum nullity equal to zero forcing number. Cameron et al.’s Theorem 4.10 proves the conjectured bound when one factor has fractional zero forcing number equal to zero forcing number. Their Theorem 5.6 gives sharp examples.",
+        "revision": "e7bea7838536262852acefdfedcf444583136af9",
+        "sha256": "d17236a8536c063f67013b478abfd05d0af8a12ef9446c75bbda85d4b986e450"
+      },
+      "state": "preparing",
+      "target_digest": "5d6a013ee2036d696104eb6fd870d94aa2e3a4fda8e0e7265c4377fd774cb240"
+    }
+  }
 }
