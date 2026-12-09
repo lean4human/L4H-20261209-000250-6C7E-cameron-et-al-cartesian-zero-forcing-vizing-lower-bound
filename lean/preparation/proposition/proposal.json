@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each of $G$ and $H$ is a finite simple undirected graph with at least one edge.",
+      "id": "finite-factors-with-edges",
+      "lean_fragment": "∀ (V : Type u) (W : Type v) [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W),\n    (∃ x y, G.Adj x y) → (∃ x y, H.Adj x y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The zero forcing number $Z(G)$ is the minimum number of initially filled vertices needed to fill the entire graph by repeatedly letting a filled vertex fill its unique unfilled neighbor.",
+      "id": "zero-forcing-number",
+      "lean_fragment": "def CartesianZeroForcing.IsFort {V : Type u} (G : SimpleGraph V) (F : Finset V) : Prop :=\n  F.Nonempty ∧ ∀ x ∉ F, ¬ ∃! y, y ∈ F ∧ G.Adj x y\n\n/-- A zero forcing set meets every fort, by Theorem 1.3 of the source paper. -/\ndef CartesianZeroForcing.IsZeroForcingSet {V : Type u}\n    (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ F, CartesianZeroForcing.IsFort G F → ∃ x ∈ F, x ∈ S\n\n/-- The least size of a zero forcing set. The full vertex set is feasible. -/\nnoncomputable def CartesianZeroForcing.number {V : Type u} [Fintype V]\n    (G : SimpleGraph V) : ℕ :=\n  sInf {n : ℕ | ∃ S : Finset V, CartesianZeroForcing.IsZeroForcingSet G S ∧ S.card = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Cartesian product $G\\mathbin{\\square}H$ has vertex set $V(G)\\times V(H)$. Two vertices are adjacent when they agree in one coordinate and are adjacent in the corresponding graph in the other coordinate.",
+      "id": "cartesian-product",
+      "lean_fragment": "G.boxProd H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of finite simple undirected graphs $G$ and $H$, each containing an edge, the conjecture asserts\n$$\nZ(G\\mathbin{\\square}H)\\ge Z(G)Z(H)+1.\n$$",
+      "id": "vizing-like-inequality",
+      "lean_fragment": "CartesianZeroForcing.number G * CartesianZeroForcing.number H + 1 ≤\n        CartesianZeroForcing.number (G.boxProd H)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e7bea7838536262852acefdfedcf444583136af9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the full conjecture for finite simple graphs containing an edge in each factor, with zero forcing defined using the fort-transversal characterization in Theorem 1.3.",
+      "credit": "Thomas R. Cameron, Leslie Hogben, Franklin H. J. Kenter, Seyed Ahmad Mojallal and Houston Schuerger formulate Conjecture 1.2 in arXiv:2310.17904v3 (4 February 2026) and attribute the original question to Leslie Hogben, Jephian C.-H. Lin and Bryan L. Shader, Inverse Problems and Zero Forcing for Graphs (AMS, 2022), reference [14]. The exact book question page has yet to be confirmed. Theorem 1.1 cites conditional bounds from that book, and Theorems 4.10 and 5.6 of Cameron et al. establish a broad special case and sharp examples.",
+      "motivation": "A product lower bound expressed using the two ordinary zero forcing numbers would extend the sharp bounds proved for particular graph families.",
+      "statement": "For every pair of finite simple undirected graphs $G$ and $H$, each containing an edge, the conjecture asserts\n$$\nZ(G\\mathbin{\\square}H)\\ge Z(G)Z(H)+1.\n$$\nThe zero forcing number $Z(G)$ is the minimum number of initially filled vertices needed to fill the entire graph by repeatedly letting a filled vertex fill its unique unfilled neighbor. The Cartesian product $G\\mathbin{\\square}H$ has vertex set $V(G)\\times V(H)$. Two vertices are adjacent when they agree in one coordinate and are adjacent in the corresponding graph in the other coordinate.",
+      "title": "The Vizing-like lower bound for zero forcing in Cartesian graph products"
+    },
+    "zh": {
+      "contribution": "冻结命题对各含一条边的任意两个有限简单图陈述完整猜想，采用原文定理 1.3 的堡垒横截集刻画定义零迫数。",
+      "credit": "Thomas R. Cameron、Leslie Hogben、Franklin H. J. Kenter、Seyed Ahmad Mojallal 和 Houston Schuerger 在 arXiv:2310.17904v3（2026 年 2 月 4 日）提出正式猜想 1.2，并将原始提问归于 Leslie Hogben、Jephian C.-H. Lin 和 Bryan L. Shader 的 2022 年 AMS 著作《Inverse Problems and Zero Forcing for Graphs》（引文 [14]）。原书问题的确切页码待核。原文定理 1.1 引用书中的条件性下界，定理 4.10 和 5.6 分别给出特殊情形与取等图族。",
+      "motivation": "只使用两个因子的普通零迫数给出笛卡尔积的可取等下界，将推广已知特殊图族的下界结果。",
+      "statement": "设 $G$ 和 $H$ 是各至少含一条边的有限无向简单图。证明或否证\n$$\nZ(G\\mathbin{\\square}H)\\ge Z(G)Z(H)+1.\n$$\n零迫数 $Z(G)$ 是最终能填满全图所需的最少初始已填顶点数。每一步允许一个已填顶点填充它唯一未填的邻点。笛卡尔积 $G\\mathbin{\\square}H$ 的顶点集为 $V(G)\\times V(H)$。两个顶点相邻当且仅当它们在一个坐标上相同，在另一个坐标上对应因子图的一条边。",
+      "title": "笛卡尔积图零迫数的 Vizing 型下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-000250-6C7E-cameron-et-al-cartesian-zero-forcing-vizing-lower-bound",
+  "review_scope": {
+    "boundary_cases": "Both factors must contain an edge. Isolated vertices and disconnected graphs are allowed. The definitions of fort and zero forcing number include all finite graphs.",
+    "correspondence": {
+      "conclusion": "Z(G □ H) ≥ Z(G) Z(H) + 1.",
+      "correspondence": "The finite types range over the vertex sets of both factors independently. SimpleGraph represents the graphs, adjacent pairs express the edge hypotheses, and boxProd implements the stated Cartesian adjacency. Finset forts and hitting sets implement Theorem 1.3. The natural infimum is an attained minimum by feasibility of Finset.univ. The target orders the three minima in exactly the conjectured direction.",
+      "definitions": "Zero forcing and its number are defined in §1 p. 1. Forts and their exact characterization of zero forcing sets are stated on p. 2 in Theorem 1.3. Cartesian adjacency is also defined on p. 2.",
+      "hypotheses": "Both graphs are finite simple undirected and each has an edge.",
+      "reviewer": "site-review-pU1ULtCClf10Hh_B-pYMvIq2cAmAXzPkn_5wyJ2slss",
+      "scope": "The conjecture is the general two-factor inequality. The paper’s Questions 2.6, 4.17, 5.7 and the two inequalities of Question 6.1 are separately scoped. Theorem 4.10 adds a Z=Z* condition and Theorem 5.6 concerns equality cases.",
+      "source_statement": "Cameron et al., arXiv:2310.17904v3, Conjecture 1.2, §1 p. 2: “If G and G′ are graphs each containing an edge, then Z(G□G′) ≥ Z(G) Z(G′) + 1.” The identical proposition is Conjecture 1.4 in v1 and v2."
+    },
+    "dependencies": "Cameron et al. v3 pp. 1–2, Theorems 1.3 and 1.4, and Mathlib SimpleGraph.boxProd. Independently compiled formal Target.lean and the minimum-attainment and adjacency checks under Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Every pair of finite simple graph factors on arbitrary independent vertex types, and ordinary zero forcing numbers in ℕ.",
+    "nonvacuity": "Both factors may be K₂, for which the product is the four-cycle achieving the proposed bound. Every zero forcing minimum is attained because the full vertex set is feasible.",
+    "preparer": "site-publication-e7bea7838536262852acefdfedcf444583136af9",
+    "reviewer": "site-review-pU1ULtCClf10Hh_B-pYMvIq2cAmAXzPkn_5wyJ2slss",
+    "source_sha256": "d17236a8536c063f67013b478abfd05d0af8a12ef9446c75bbda85d4b986e450",
+    "target_digest": "5d6a013ee2036d696104eb6fd870d94aa2e3a4fda8e0e7265c4377fd774cb240"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas R. Cameron",
+      "Leslie Hogben",
+      "Franklin H. J. Kenter",
+      "Seyed Ahmad Mojallal",
+      "Houston Schuerger"
+    ],
+    "locator": "arXiv:2310.17904v3, §1, Conjecture 1.2, printed and PDF p. 2. §6.3, p. 23, explicitly records the general question as open.",
+    "path": "README.md",
+    "prior_credit": "Cameron et al. credit the original question to Hogben, Lin and Shader (AMS, 2022). The book’s Theorem 9.22 and Corollary 9.23 give the maximum-nullity bound and its zero forcing consequence when both factors have maximum nullity equal to zero forcing number. Cameron et al.’s Theorem 4.10 proves the conjectured bound when one factor has fractional zero forcing number equal to zero forcing number. Their Theorem 5.6 gives sharp examples.",
+    "revision": "e7bea7838536262852acefdfedcf444583136af9",
+    "sha256": "d17236a8536c063f67013b478abfd05d0af8a12ef9446c75bbda85d4b986e450"
+  },
+  "source_digest": "d17236a8536c063f67013b478abfd05d0af8a12ef9446c75bbda85d4b986e450",
+  "sources": {
+    "README.md": {
+      "sha256": "d17236a8536c063f67013b478abfd05d0af8a12ef9446c75bbda85d4b986e450"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Prod\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Order.Lattice.Nat\n\nuniverse u v\n\n/-- A nonempty vertex set that no outside vertex can enter by a first force. -/\ndef CartesianZeroForcing.IsFort {V : Type u} (G : SimpleGraph V) (F : Finset V) : Prop :=\n  F.Nonempty ∧ ∀ x ∉ F, ¬ ∃! y, y ∈ F ∧ G.Adj x y\n\n/-- A zero forcing set meets every fort, by Theorem 1.3 of the source paper. -/\ndef CartesianZeroForcing.IsZeroForcingSet {V : Type u}\n    (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ F, CartesianZeroForcing.IsFort G F → ∃ x ∈ F, x ∈ S\n\n/-- The least size of a zero forcing set. The full vertex set is feasible. -/\nnoncomputable def CartesianZeroForcing.number {V : Type u} [Fintype V]\n    (G : SimpleGraph V) : ℕ :=\n  sInf {n : ℕ | ∃ S : Finset V, CartesianZeroForcing.IsZeroForcingSet G S ∧ S.card = n}\n\n/-- Cameron, Hogben, Kenter, Mojallal and Schuerger, Conjecture 1.2 in arXiv:2310.17904v3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type u) (W : Type v) [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W),\n    (∃ x y, G.Adj x y) → (∃ x y, H.Adj x y) →\n      CartesianZeroForcing.number G * CartesianZeroForcing.number H + 1 ≤\n        CartesianZeroForcing.number (G.boxProd H)\n",
+    "state": "preparing",
+    "target_digest": "5d6a013ee2036d696104eb6fd870d94aa2e3a4fda8e0e7265c4377fd774cb240"
+  },
+  "target_id": "proposition"
+}

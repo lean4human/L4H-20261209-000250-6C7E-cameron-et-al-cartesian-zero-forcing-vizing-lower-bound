@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Disconnected graphs and isolated vertices are covered. Each graph has at least two vertices by the edge hypothesis.",
+      "clause": "finite-factors-with-edges",
+      "conclusion": "The implication ranges over precisely the finite graph pairs to which Conjecture 1.2 applies.",
+      "definitions": "SimpleGraph is symmetric and irreflexive, with no multiple edges. Fintype supplies finite vertex sets.",
+      "dependencies": "Cameron et al. arXiv:2310.17904v3, §1, pp. 1–2, Conjecture 1.2 and the definition of zero forcing on finite graphs.",
+      "hypotheses": "Each graph has an adjacent pair of vertices. Adjacency forces the two vertices to be distinct.",
+      "nonvacuity": "The two factors can both be the two-vertex complete graph K₂.",
+      "quantifiers": "Two independent finite vertex types V and W and all simple graphs on each type.",
+      "scope_and_credit": "The two edge hypotheses occur explicitly in the conjecture, first attributed to Hogben, Lin and Shader (2022).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set meets every nonempty fort. An isolated vertex gives a singleton fort, which must be included. An empty graph has the feasible empty set and value zero.",
+      "clause": "zero-forcing-number",
+      "conclusion": "CartesianZeroForcing.number G is the standard zero forcing number Z(G).",
+      "definitions": "For a nonempty F, the negated unique-existence predicate means |N_G(x) ∩ F| ≠ 1. By Theorem 1.3, fort transversals are exactly zero forcing sets. The natural-number sInf of cardinalities is their minimum.",
+      "dependencies": "Cameron et al. v3 p. 1 defines the color change rule and Z. The fort definition and Theorem 1.3 on p. 2 supply the exact equivalent characterization, attributed there to [7] and [10].",
+      "hypotheses": "Fintype makes all subsets finite. A finite graph always has the full vertex set as a feasible zero forcing set.",
+      "nonvacuity": "The cardinality set is nonempty. The independent Lean check proves that the infimum is attained and is at most every feasible size.",
+      "quantifiers": "For every nonempty finite vertex set F, every vertex outside F is tested. A feasible set S must meet every fort F.",
+      "scope_and_credit": "The construction uses ordinary zero forcing. The paper introduces the fractional parameter Z* and fort packing number ft separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product retains every pair of vertices, including those involving isolated vertices, and allows disconnected factors.",
+      "clause": "cartesian-product",
+      "conclusion": "CartesianZeroForcing.number (G.boxProd H) is Z(G □ H).",
+      "definitions": "Mathlib SimpleGraph.boxProd on the product type has adjacency iff one coordinate agrees and the other coordinate is adjacent in the relevant factor.",
+      "dependencies": "Cameron et al. v3 §1 p. 2 gives the Cartesian product vertex and edge sets. The Mathlib boxProd adjacency equivalence was independently compiled.",
+      "hypotheses": "The finite vertex types induce a finite product type.",
+      "nonvacuity": "The product of two copies of K₂ is the four-cycle.",
+      "quantifiers": "All vertex pairs in V × W and their Cartesian adjacency relation.",
+      "scope_and_credit": "This is the precise Cartesian product used in Conjecture 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For K₂ □ K₂ the proposed bound is achieved, since each factor has Z=1 and the four-cycle has Z=2.",
+      "clause": "vizing-like-inequality",
+      "conclusion": "The product zero forcing number is at least the product of the two factor zero forcing numbers plus one.",
+      "definitions": "The three zero forcing numbers all use the same fort-transversal minimum. Multiplication, addition and order are on natural numbers.",
+      "dependencies": "Cameron et al. v3 Conjecture 1.2 p. 2, Theorem 1.1 p. 2, Theorem 4.10 p. 13, Theorem 5.6 p. 21, §6.3 p. 23 and Table 6.2 p. 24.",
+      "hypotheses": "Only the finite simple graph and edge hypotheses are used. No connectivity or equality of graph invariants is assumed.",
+      "nonvacuity": "Theorem 5.6 gives sharp graph families. Theorem 1.1 and Theorem 4.10 prove the inequality under further conditions on M or Z*.",
+      "quantifiers": "The inequality holds for every pair of finite simple graph factors with an edge in each.",
+      "scope_and_credit": "The general conjecture remains open as of v3. The identical statement was Conjecture 1.4 in v1 and v2. The original question is attributed to Hogben, Lin and Shader in their 2022 book, and the five paper authors formulate the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3dfd393fddbb94dbbc8f721bb45bbe732e8cacddba01467bfe5b615122c09d1d",
+  "repository": "lean4human/L4H-20261209-000250-6C7E-cameron-et-al-cartesian-zero-forcing-vizing-lower-bound",
+  "reviewer_operation": "site-review-pU1ULtCClf10Hh_B-pYMvIq2cAmAXzPkn_5wyJ2slss",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original v3 conjecture, the English and Chinese publication statements, the fixed root README and both Lean target files preserve all graph quantifiers, both edge hypotheses, ordinary zero forcing, Cartesian adjacency, the +1 term and the lower-bound direction. Theorem 1.3 makes the finite fort-transversal formulation equivalent to the standard forcing process. The verified attainment of the natural infimum gives the stated minimum. The paper explicitly attributes the original question to Hogben, Lin and Shader and names their 2022 book in [14]. The frozen statement correctly credits the five authors for the formal conjecture. The full theorem is recorded as an open question in §6.3 and Table 6.2. Partial results and neighboring single-graph questions do not settle the general inequality.",
+  "source_digest": "d17236a8536c063f67013b478abfd05d0af8a12ef9446c75bbda85d4b986e450",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "若猜想成立，仅凭两个因子图的普通零迫数，就能给出笛卡尔积图零迫数的一个可取等下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Both factors must contain an edge. Isolated vertices and disconnected graphs are allowed. The definitions of fort and zero forcing number include all finite graphs.",
+        "correspondence": {
+          "conclusion": "Z(G □ H) ≥ Z(G) Z(H) + 1.",
+          "correspondence": "The finite types range over the vertex sets of both factors independently. SimpleGraph represents the graphs, adjacent pairs express the edge hypotheses, and boxProd implements the stated Cartesian adjacency. Finset forts and hitting sets implement Theorem 1.3. The natural infimum is an attained minimum by feasibility of Finset.univ. The target orders the three minima in exactly the conjectured direction.",
+          "definitions": "Zero forcing and its number are defined in §1 p. 1. Forts and their exact characterization of zero forcing sets are stated on p. 2 in Theorem 1.3. Cartesian adjacency is also defined on p. 2.",
+          "hypotheses": "Both graphs are finite simple undirected and each has an edge.",
+          "reviewer": "site-review-pU1ULtCClf10Hh_B-pYMvIq2cAmAXzPkn_5wyJ2slss",
+          "scope": "The conjecture is the general two-factor inequality. The paper’s Questions 2.6, 4.17, 5.7 and the two inequalities of Question 6.1 are separately scoped. Theorem 4.10 adds a Z=Z* condition and Theorem 5.6 concerns equality cases.",
+          "source_statement": "Cameron et al., arXiv:2310.17904v3, Conjecture 1.2, §1 p. 2: “If G and G′ are graphs each containing an edge, then Z(G□G′) ≥ Z(G) Z(G′) + 1.” The identical proposition is Conjecture 1.4 in v1 and v2."
+        },
+        "dependencies": "Cameron et al. v3 pp. 1–2, Theorems 1.3 and 1.4, and Mathlib SimpleGraph.boxProd. Independently compiled formal Target.lean and the minimum-attainment and adjacency checks under Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Every pair of finite simple graph factors on arbitrary independent vertex types, and ordinary zero forcing numbers in ℕ.",
+        "evidence": {
+          "audit_sha256": "dd382d27aee42de66f274b22c614c005290890e5f5cc7b5643e756a3514d4e39",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3dfd393fddbb94dbbc8f721bb45bbe732e8cacddba01467bfe5b615122c09d1d"
+        },
+        "nonvacuity": "Both factors may be K₂, for which the product is the four-cycle achieving the proposed bound. Every zero forcing minimum is attained because the full vertex set is feasible.",
+        "preparer": "site-publication-e7bea7838536262852acefdfedcf444583136af9",
+        "reviewer": "site-review-pU1ULtCClf10Hh_B-pYMvIq2cAmAXzPkn_5wyJ2slss",
+        "source_sha256": "d17236a8536c063f67013b478abfd05d0af8a12ef9446c75bbda85d4b986e450",
+        "target_digest": "5d6a013ee2036d696104eb6fd870d94aa2e3a4fda8e0e7265c4377fd774cb240"
+      },
       "source": {
         "authors": [
           "Thomas R. Cameron",
@@ -38,7 +62,7 @@
         "revision": "e7bea7838536262852acefdfedcf444583136af9",
         "sha256": "d17236a8536c063f67013b478abfd05d0af8a12ef9446c75bbda85d4b986e450"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d6a013ee2036d696104eb6fd870d94aa2e3a4fda8e0e7265c4377fd774cb240"
     }
   }
